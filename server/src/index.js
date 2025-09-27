@@ -10,7 +10,6 @@ const app = express();
 app.use(cors());
 dotenv.config();
 const MONGO_URI = process.env.MONGO_URI ;
-// const MONGO_URI = "mongodb+srv://pushpendra145:pushpendra145@cluster0.c2zve3v.mongodb.net/ecomm?retryWrites=true&w=majority&appName=Cluster0";
 const DB_NAME = 'ecomm';
 let db, ordersCol;
 
