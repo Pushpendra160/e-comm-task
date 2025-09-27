@@ -39,7 +39,7 @@ e-comm/
 
 ### 1. Clone the Repository
 ```
-git clone <repo-url>
+git clone https://github.com/Pushpendra160/e-comm-task
 cd e-comm
 ```
 
@@ -61,8 +61,7 @@ cd e-comm
   - `STRIPE_SECRET_KEY` (your Stripe secret key)
   - `STRIPE_WEBHOOK_SECRET` (from Stripe dashboard, webhook endpoint)
   - `MONGO_URI` (your MongoDB connection string)
-- **Frontend:**
-  - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (your Stripe publishable key)
+
 
 ### 4. Start the Servers
 - **Backend:**
@@ -77,11 +76,11 @@ cd e-comm
   ```
 
 ### 5. Stripe Webhook Setup
-- Use [ngrok](https://ngrok.com/) to expose your backend if running locally:
-  ```
-  ngrok http 4000
-  ```
-- Add the public ngrok URL as a webhook endpoint in your Stripe dashboard (e.g., `https://xxxx.ngrok.io/api/stripe-webhook`).
+
+- to run strapi cli locally:
+  
+  run stripe login
+  - stripe listen --forward-to localhost:4000/api/stripe-webhook
 - Copy the webhook signing secret to your backend `.env` as `STRIPE_WEBHOOK_SECRET`.
 
 ---
@@ -119,8 +118,7 @@ cd e-comm
 ---
 
 ## Troubleshooting
-- If webhooks are not working, check ngrok/public URL and webhook secret.
-- If cart is not clearing, ensure CartProvider wraps all pages and `/success` page calls `clearCart()` in a `useEffect` with an empty dependency array.
+
 - For Stripe test cards, use `4242 4242 4242 4242` with any future date and CVC.
 
 ---
